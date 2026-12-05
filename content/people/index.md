@@ -16,6 +16,7 @@ sections:
           - PhD Students
           - Visitors
           - Collaborators
+          - Former Members
       sort_by: Params.last_name
       sort_ascending: true
     design:

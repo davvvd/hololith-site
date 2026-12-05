@@ -18,8 +18,8 @@ main:
   - name: Gallery
     url: gallery/
     weight: 60
-  - name: Play
-    url: game/play/
+  - name: Tools and Games
+    url: tools-and-games/
     weight: 70
   - name: Contact
     url: contact/
