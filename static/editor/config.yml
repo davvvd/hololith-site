@@ -108,8 +108,17 @@ collections:
       - label: "Giovanni Acampora (acampora)"
         name: acampora
         file: content/authors/acampora/_index.md
-        fields: &profile_fields
+        fields:
         - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/acampora
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
         - { label: First name, name: first_name, widget: string, required: false }
         - { label: Last name, name: last_name, widget: string, required: false }
         - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
@@ -157,52 +166,754 @@ collections:
       - label: "Full name (achu)"
         name: achu
         file: content/authors/achu/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/achu
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Fabio Borbone (borbone)"
         name: borbone
         file: content/authors/borbone/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/borbone
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Davide Romano (davide)"
         name: davide
         file: content/authors/davide/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/davide
+          public_folder: ""
+          choose_url: false
+          default: avatar.png
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Francesco Reda (francesco)"
         name: francesco
         file: content/authors/francesco/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/francesco
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Full name (komang)"
         name: komang
         file: content/authors/komang/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/komang
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Nikolai Liubimtsev (liubimtsev)"
         name: liubimtsev
         file: content/authors/liubimtsev/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/liubimtsev
+          public_folder: ""
+          choose_url: false
+          default: avatar.png
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Marcella Salvatore (marcella)"
         name: marcella
         file: content/authors/marcella/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/marcella
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "David McGee (mcgee)"
         name: mcgee
         file: content/authors/mcgee/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/mcgee
+          public_folder: ""
+          choose_url: false
+          default: avatar.png
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Miriam Alberico (miriam)"
         name: miriam
         file: content/authors/miriam/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/miriam
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Full name (salvatore)"
         name: salvatore
         file: content/authors/salvatore/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/salvatore
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Marina Saphiannikova (saphiannikova)"
         name: saphiannikova
         file: content/authors/saphiannikova/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/saphiannikova
+          public_folder: ""
+          choose_url: false
+          default: avatar.png
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Stefano Luigi Oscurato (stefano)"
         name: stefano
         file: content/authors/stefano/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/stefano
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
       - label: "Full name (titti)"
         name: titti
         file: content/authors/titti/_index.md
-        fields: *profile_fields
+        fields:
+        - { label: Display name, name: title, widget: string }
+        - label: Profile photo
+          name: profile_photo
+          widget: image
+          required: false
+          media_folder: /content/authors/titti
+          public_folder: ""
+          choose_url: false
+          default: avatar.jpg
+          hint: "Upload a JPG, PNG or WebP photo. The site uses the selected image automatically after publication."
+        - { label: First name, name: first_name, widget: string, required: false }
+        - { label: Last name, name: last_name, widget: string, required: false }
+        - { label: Author identifier, name: authors, widget: list, required: false, field: { label: Identifier, name: identifier, widget: string }, hint: 'Usually matches the profile folder name. Avoid changing unless necessary.' }
+        - { label: Primary site user, name: superuser, widget: boolean, required: false }
+        - { label: Email, name: email, widget: string, required: false }
+        - { label: Highlight name, name: highlight_name, widget: boolean, required: false }
+        - { label: Role or position, name: role, widget: string, required: false }
+        - { label: Short biography, name: bio, widget: text, required: false }
+        - label: Organizations and affiliations
+          name: organizations
+          widget: list
+          required: false
+          fields:
+            - { label: Organization, name: name, widget: string, required: false }
+            - { label: Website, name: url, widget: string, required: false }
+        - { label: Research interests, name: interests, widget: list, required: false, field: { label: Interest, name: interest, widget: string } }
+        - label: Education
+          name: education
+          widget: object
+          required: false
+          fields:
+            - label: Qualifications
+              name: courses
+              widget: list
+              required: false
+              fields:
+                - { label: Qualification, name: course, widget: string, required: false }
+                - { label: Institution, name: institution, widget: string, required: false }
+                - { label: Year or period, name: year, widget: string, required: false }
+        - label: Social and academic links
+          name: social
+          widget: list
+          required: false
+          fields:
+            - { label: Icon name, name: icon, widget: string, required: false, hint: 'e.g. envelope, github, orcid, google-scholar' }
+            - { label: Icon pack, name: icon_pack, widget: select, options: [fas, fab, ai], required: false }
+            - { label: URL, name: link, widget: string, required: false }
+        - label: People section
+          name: user_groups
+          widget: select
+          multiple: true
+          required: false
+          options: [Principal Investigators, Researchers, PhD Students, Visitors, Collaborators, Former Members]
+        - { label: Full biography, name: body, widget: markdown, required: false }
