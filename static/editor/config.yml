@@ -5,11 +5,11 @@ backend:
   repo: davvvd/hololith-site
   branch: main
   # REQUIRED: configure your own trusted OAuth callback before enabling login.
-  base_url: https://REPLACE-WITH-YOUR-OAUTH-PROXY.example
-  auth_endpoint: auth
+  base_url: https://hololith-oauth.hololith-lab.workers.dev
+  auth_endpoint: /auth
 
 publish_mode: editorial_workflow
-site_url: https://hololith-lab.unina.it
+site_url: https://davvvd.github.io/hololith-site/ #https://hololith-lab.unina.it
 media_folder: static/uploads
 public_folder: /uploads
 
