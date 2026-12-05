@@ -15,10 +15,13 @@
         {{ $url := .url | default "" }}
         {{ $new_tab := or (eq .new_tab true) (hasPrefix $url "http") }}
         <div class="affiliations-item{{ if $image_dark }} has-dark-logo{{ end }}">
-          {{ if $url }}<a class="affiliations-link" href="{{ $url | relLangURL }}" aria-label="{{ $name }}" title="{{ $name }}"{{ if $new_tab }} target="_blank" rel="noopener"{{ end }}>{{ end }}
-            <img class="affiliations-logo affiliations-logo--light" src="{{ $image | relURL }}" alt="{{ $name }}" style="max-height: {{ $affiliation_logo_height }}px; width: auto;">
+          {{ if $url }}<a class="affiliations-link" href="{{ $url | safeURL }}" aria-label="{{ $name }}" title="{{ $name }}"{{ if $new_tab }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ end }}
+            {{/* Strip the leading slash BEFORE relURL so GitHub Pages project paths work. */}}
+            {{ $image_path := strings.TrimPrefix "/" $image }}
+            <img class="affiliations-logo affiliations-logo--light" src="{{ $image_path | relURL }}" alt="{{ $name }}" style="max-height: {{ $affiliation_logo_height }}px; width: auto;">
             {{ if $image_dark }}
-            <img class="affiliations-logo affiliations-logo--dark" src="{{ $image_dark | relURL }}" alt="{{ $name }}" style="max-height: {{ $affiliation_logo_height }}px; width: auto;">
+              {{ $dark_path := strings.TrimPrefix "/" $image_dark }}
+              <img class="affiliations-logo affiliations-logo--dark" src="{{ $dark_path | relURL }}" alt="{{ $name }}" style="max-height: {{ $affiliation_logo_height }}px; width: auto;">
             {{ end }}
           {{ if $url }}</a>{{ end }}
         </div>

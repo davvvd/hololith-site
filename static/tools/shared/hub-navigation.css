@@ -1,0 +1,106 @@
+/* Shared navigation for HoloLith standalone tools and games. */
+.hl-tool-nav,
+.masthead .hl-tool-nav,
+.game-site-nav.hl-tool-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: "IBM Plex Sans", Inter, "Segoe UI", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.hl-tool-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+.hl-tool-nav a.hl-tool-nav__back,
+.hl-tool-nav a.hl-tool-nav__link,
+.masthead .hl-tool-nav a.hl-tool-nav__back,
+.masthead .hl-tool-nav a.hl-tool-nav__link,
+.game-site-nav.hl-tool-nav a.hl-tool-nav__back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--hl-nav-border, rgba(110, 169, 191, 0.45));
+  border-radius: 999px;
+  background: var(--hl-nav-bg, rgba(91, 156, 185, 0.08));
+  color: var(--hl-nav-color, #1b526c);
+  font-size: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: none;
+}
+.hl-tool-nav a.hl-tool-nav__back,
+.masthead .hl-tool-nav a.hl-tool-nav__back {
+  border-color: var(--hl-nav-back-border, #4b9eb6);
+  background: var(--hl-nav-back-bg, #e5f5f8);
+}
+.hl-tool-nav a:hover,
+.hl-tool-nav a:focus-visible,
+.masthead .hl-tool-nav a:hover,
+.masthead .hl-tool-nav a:focus-visible {
+  background: var(--hl-nav-hover, rgba(80, 175, 205, 0.19));
+  color: var(--hl-nav-color, #1b526c);
+  text-decoration: none;
+}
+.hl-tool-nav a:focus-visible { outline: 2px solid #55cbe8; outline-offset: 3px; }
+/* Theme differences are only color tokens; geometry stays identical. */
+.hololith-game-standalone {
+  --hl-nav-bg: rgba(91, 156, 185, 0.12);
+  --hl-nav-back-bg: rgba(76, 158, 187, 0.21);
+  --hl-nav-border: rgba(138, 207, 226, 0.38);
+  --hl-nav-back-border: #70d7ef;
+  --hl-nav-color: #b7eeff;
+  --hl-nav-hover: rgba(80, 175, 205, 0.27);
+}
+@media (prefers-color-scheme: dark) {
+  .masthead { --hl-nav-bg: rgba(91, 156, 185, 0.12); --hl-nav-back-bg: rgba(76, 158, 187, 0.21); --hl-nav-border: rgba(138, 207, 226, 0.38); --hl-nav-back-border: #70d7ef; --hl-nav-color: #b7eeff; --hl-nav-hover: rgba(80, 175, 205, 0.27); }
+}
+:root[data-theme="dark"] .masthead { --hl-nav-bg: rgba(91, 156, 185, 0.12); --hl-nav-back-bg: rgba(76, 158, 187, 0.21); --hl-nav-border: rgba(138, 207, 226, 0.38); --hl-nav-back-border: #70d7ef; --hl-nav-color: #b7eeff; --hl-nav-hover: rgba(80, 175, 205, 0.27); }
+:root[data-theme="light"] .masthead { --hl-nav-bg: rgba(91, 156, 185, 0.08); --hl-nav-back-bg: #e5f5f8; --hl-nav-border: rgba(110, 169, 191, 0.45); --hl-nav-back-border: #4b9eb6; --hl-nav-color: #1b526c; --hl-nav-hover: rgba(80, 175, 205, 0.19); }
+@media (max-width: 760px) {
+  .masthead .hl-tool-nav { gap: 0.45rem; }
+  .hl-tool-nav a.hl-tool-nav__back, .hl-tool-nav a.hl-tool-nav__link { min-height: 40px; }
+}
+
+/* HoloLith shared tool header v3 */
+.hl-tool-header { width: 100%; background: #111a24; color: #e8f4fa; }
+.hl-tool-header__inner, .masthead .hl-tool-header__inner {
+  box-sizing: border-box; max-width: 1040px; width: calc(100% - 32px);
+  margin: 0 auto; padding: 16px 0; display: flex; align-items: center;
+  justify-content: space-between; gap: 12px 24px; flex-wrap: wrap;
+}
+.hl-tool-header__brand { display: flex; flex-direction: column; font: 600 1rem/1.3 system-ui, sans-serif; }
+.hl-tool-header__brand strong { font-weight: 700; }
+.hl-tool-header__brand small { font-size: .75rem; font-weight: 400; opacity: .7; }
+.hl-tool-header .hl-tool-nav, .masthead .hl-tool-nav { margin-left: auto; }
+.hl-tool-nav, .masthead nav.hl-tool-nav {
+  display: flex; align-items: center; justify-content: flex-end;
+  flex-wrap: wrap; gap: .6rem; font: 600 .9rem/1.2 "IBM Plex Sans", Inter, system-ui, sans-serif;
+}
+.hl-tool-nav .hl-tool-nav__actions { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; }
+.hl-tool-nav a.hl-tool-nav__back, .hl-tool-nav a.hl-tool-nav__link,
+.masthead .hl-tool-nav a.hl-tool-nav__back, .masthead .hl-tool-nav a.hl-tool-nav__link {
+  box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 42px; padding: .6rem .95rem; gap: .4rem; margin: 0;
+  border: 1px solid rgba(112,215,239,.5); border-radius: 999px;
+  background: rgba(76,158,187,.15); color: #b7eeff; font: inherit;
+  text-decoration: none; line-height: 1.2; white-space: nowrap;
+}
+.hl-tool-nav a.hl-tool-nav__back, .masthead .hl-tool-nav a.hl-tool-nav__back { border-color: #70d7ef; }
+.hl-tool-nav a:hover, .masthead .hl-tool-nav a:hover { background: rgba(80,175,205,.27); color: #e8faff; }
+.masthead .hl-tool-header__inner { max-width: 1040px; }
+@media (max-width: 600px) {
+  .hl-tool-header__inner, .masthead .hl-tool-header__inner { width: calc(100% - 32px); }
+  .hl-tool-header .hl-tool-nav, .masthead .hl-tool-nav { margin-left: 0; }
+}

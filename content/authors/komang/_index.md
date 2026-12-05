@@ -68,10 +68,7 @@ social:
 
 # Organizational groups that you belong to 
 user_groups:
-  - Researchers  # <-------------- one or more in - Principal Investigators
-                 #                                - Researchers
-                 #                                - PhD Students
-                 #                                - Visitors
+  - Former Members
 ---
 
 Longer bio # <--------------

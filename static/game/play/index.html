@@ -6,10 +6,20 @@
     <meta name="description" content="Photon Runner is a browser arcade game inspired by azobenzene photoisomerization, molecular stability, and UV photodegradation.">
     <title>Photon Runner</title>
     <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="../../tools/shared/hub-navigation.css">
   </head>
   <body class="hololith-game-standalone">
+<header class="hl-tool-header" aria-label="Photon Runner navigation">
+  <div class="hl-tool-header__inner">
+    <div class="hl-tool-header__brand"><strong>Photon Runner</strong><small>Interactive photochemistry game</small></div>
+    <nav class="hl-tool-nav" aria-label="Tool navigation">
+  <a class="hl-tool-nav__back" data-hub-return href="../../tools-and-games/"><span aria-hidden="true">&#8592;</span> Tools and Games</a>
+</nav>
+  </div>
+</header>
+
     <main class="game-shell">
-      <nav class="game-site-nav" aria-label="Site navigation"><a href="../../">← HoloLith homepage</a></nav>
+
       <details class="game-explainer"><summary>How the molecular switching works</summary><p>Green, blue and violet photons can switch azobenzene between TRANS and CIS. Red light helps stabilize the molecule. Excessive UV exposure causes degradation. This is a simplified arcade model of photochemistry.</p></details>
 
       <section class="topbar" aria-label="Game panel">
@@ -53,5 +63,13 @@
     </main>
 
     <script src="game.js"></script>
-  </body>
+  <script>
+(function () {
+  var anchor = document.querySelector('[data-hub-return]');
+  var path = location.pathname;
+  var match = path.match(/^(.*)\/(?:game\/play|tools\/multilayerfocus)\/(?:index\.html)?$/);
+  if (anchor && match) anchor.href = location.origin + (match[1] || '') + '/tools-and-games/';
+})();
+</script>
+</body>
 </html>
