@@ -22,5 +22,7 @@ jobs:
           hugo-version: '0.156.0'
           extended: true
 
+      - name: Prepare author profile photos
+        run: python3 scripts/prepare_profile_avatars.py
       - name: Build site
         run: hugo --gc --minify
